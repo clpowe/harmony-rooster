@@ -10,22 +10,22 @@ const services: Service[] = [
   {
     title: "Personal Support",
     text: "Help with daily living, companionship, and light household tasks.",
-    href: "#contact",
+    href: "/services/personal-supports",
   },
   {
     title: "Respite",
     text: "Short-term relief care to give primary caregivers a break.",
-    href: "#contact",
+    href: "/services/respite-care",
   },
   {
     title: "Nursing",
     text: "Skilled medical care and health management at home.",
-    href: "#contact",
+    href: "/services/nursing-care",
   },
   {
     title: "Foster Home",
     text: "24/7 family-style living with personalized support.",
-    href: "#contact",
+    href: "/services/foster-home",
     featured: true,
   },
 ];
@@ -55,9 +55,9 @@ const services: Service[] = [
       >
         <h3 class="service-title">{{ item.title }}</h3>
         <p class="service-text">{{ item.text }}</p>
-        <a class="service-link" :href="item.href">
+        <NuxtLink class="service-link" :to="item.href">
           Learn More<span class="visually-hidden"> about {{ item.title }}</span>
-        </a>
+        </NuxtLink>
       </li>
     </ul>
   </AppPanel>

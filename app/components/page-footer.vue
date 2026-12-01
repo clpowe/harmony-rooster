@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const serviceLinks = [
-  { label: "Personal Support", to: "/#our-services" },
-  { label: "Respite", to: "/#our-services" },
-  { label: "Nursing", to: "/#our-services" },
-  { label: "Foster Home", to: "/#our-services" },
+  { label: "Personal Support", to: "/services/personal-supports" },
+  { label: "Respite", to: "/services/respite-care" },
+  { label: "Nursing", to: "/services/nursing-care" },
+  { label: "Foster Home", to: "/services/foster-home" },
 ];
 
 const companyLinks = [
