@@ -139,8 +139,7 @@
   --clr-status-full-strong: color-mix(in oklch, var(--clr-danger-500) 88%, var(--clr-surface));
 }
 
-/* Responsive layouts are intrinsic. Split layouts and the approved navigation
-   switch at 56em; the approved hero keeps its 800px container query. */
+/* Split layouts switch at 56em. Navigation and hero breakpoints live in their components. */
 
 @media (prefers-reduced-motion: reduce) {
   :root {

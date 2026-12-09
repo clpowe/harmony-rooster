@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { APD_WAIVER_APPLICATION } from "@constants/services";
+</script>
+
 <template>
   <section class="new-hero wrapper">
     <NuxtImg
@@ -93,11 +97,16 @@
     <div class="section-2">
       <div class="actions">
         <div class="link apply">
-          <h2>Apply for Care</h2>
-          <p>Nursing and Foster Home Care for Individuals with Developmental Disabilities.</p>
-          <AppButton href="https://applynow.apd.myflorida.com/" variant="inverse" size="small">
-            Apply for care
-            <template #icon-end><AppIcon name="lucide:arrow-right" /></template>
+          <h2>Waiver funding</h2>
+          <p id="hero-waiver-hint">New to the waiver? Start with Florida’s state application.</p>
+          <AppButton
+            :href="APD_WAIVER_APPLICATION.href"
+            variant="inverse"
+            size="small"
+            aria-describedby="hero-waiver-hint"
+            data-wrap
+          >
+            {{ APD_WAIVER_APPLICATION.label }}
           </AppButton>
         </div>
 
@@ -278,7 +287,7 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      @container hero (width > 800px) {
+      @container hero (width >= 1024px) {
         grid-column: span 1;
         grid-row: 1/-1;
       }
@@ -288,7 +297,7 @@
       grid-row: auto;
       grid-column: span 2;
 
-      @container hero (width > 800px) {
+      @container hero (width >= 1024px) {
         grid-row: 2/-1;
         grid-column: span 1;
       }

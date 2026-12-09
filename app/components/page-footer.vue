@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const serviceLinks = [
-  { label: "Personal Support", to: "/#our-services" },
-  { label: "Respite", to: "/#our-services" },
-  { label: "Nursing", to: "/#our-services" },
-  { label: "Foster Home", to: "/#our-services" },
+  { label: "Personal Supports", to: "/services/personal-supports" },
+  { label: "Respite", to: "/services/respite-care" },
+  { label: "Nursing", to: "/services/nursing-care" },
+  { label: "Foster Home", to: "/services/foster-home" },
 ];
 
 const companyLinks = [
@@ -57,7 +57,7 @@ const legalLinks = [
           <address class="page-footer-address">
             <ul class="page-footer-list flow" role="list">
               <li><a href="tel:+18134340447">813-434-0447</a></li>
-              <li><NuxtLink to="/#contact">Apply for care</NuxtLink></li>
+              <li><NuxtLink to="/#contact">Ask us about care</NuxtLink></li>
               <li>Florida Suncoast</li>
             </ul>
           </address>

@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import { resolve } from "node:path";
 import { useNuxt } from "@nuxt/kit";
 import { randomUUID } from "node:crypto";
+import { SERVICES, servicePath } from "./shared/constants/services";
 
 const require = createRequire(import.meta.url);
 
@@ -85,7 +86,9 @@ export default defineNuxtConfig({
   },
   css: ["@/assets/css/main.css"],
   sitemap: {
-    exclude: ["/design-system"],
+    exclude: ["/design-system", "/cancel", "/success", "/course/register"],
+    // Dynamic /services/[slug] routes aren't auto-discovered from the pages dir.
+    urls: SERVICES.map((service) => servicePath(service.slug)),
   },
   routeRules: {
     "/design-system": {
@@ -93,6 +96,10 @@ export default defineNuxtConfig({
       robots: false,
       headers: { "X-Robots-Tag": "noindex, nofollow" },
     },
+    // Checkout flow pages: no search value, keep them out of the index.
+    "/cancel": { robots: false },
+    "/success": { robots: false },
+    "/course/register": { robots: false },
   },
   hooks: {
     async "nitro:build:before"(nitro) {

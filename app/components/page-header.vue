@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { APD_WAIVER_APPLICATION } from "@constants/services";
+
 const navLinks = [
   { label: "Our Services", to: "/#our-services" },
   { label: "About Us", to: "/#about-us" },
@@ -20,7 +22,7 @@ watch(() => route.fullPath, closeNav);
 
 // Dialog is mobile-only; dismiss it if the viewport grows into the inline nav.
 onMounted(() => {
-  const mq = window.matchMedia("(width >= 56em)");
+  const mq = window.matchMedia("(width >= 70em)");
   const onChange = (e: MediaQueryListEvent) => e.matches && closeNav();
   mq.addEventListener("change", onChange);
   onBeforeUnmount(() => mq.removeEventListener("change", onChange));
@@ -60,9 +62,9 @@ onMounted(() => {
         </ul>
 
         <div class="nav-actions cluster">
-          <AppButton href="https://applynow.apd.myflorida.com/">
+          <AppButton :href="APD_WAIVER_APPLICATION.href" data-wrap>
             <template #icon-start><AppIcon name="lucide:clipboard-pen-line" /></template>
-            Apply now
+            {{ APD_WAIVER_APPLICATION.label }}
           </AppButton>
           <AppButton href="tel:+18134340447" variant="accent">
             <template #icon-start><AppIcon name="lucide:phone" /></template>
@@ -90,11 +92,12 @@ onMounted(() => {
         <div class="nav-actions cluster">
           <AppButton
             class="u-width-full"
-            href="https://applynow.apd.myflorida.com/"
+            :href="APD_WAIVER_APPLICATION.href"
+            data-wrap
             @click="closeNav"
           >
             <template #icon-start><AppIcon name="lucide:clipboard-pen-line" /></template>
-            Apply now
+            {{ APD_WAIVER_APPLICATION.label }}
           </AppButton>
           <AppButton class="u-width-full" href="tel:+18134340447" variant="accent">
             <template #icon-start><AppIcon name="lucide:phone" /></template>
@@ -164,7 +167,7 @@ onMounted(() => {
     cursor: pointer;
   }
 
-  /* Block · primary-nav. Inline from 56em; below that the dialog carries the links. */
+  /* Keep the dialog until the full navigation fits in one row. */
   .primary-nav {
     display: none;
 
@@ -199,7 +202,7 @@ onMounted(() => {
     }
   }
 
-  @media (width >= 56em) {
+  @media (width >= 70em) {
     .nav-toggle {
       display: none;
     }

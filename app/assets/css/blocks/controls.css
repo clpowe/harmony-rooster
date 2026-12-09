@@ -131,6 +131,13 @@
 .button[data-width="full"] {
   inline-size: 100%;
 }
+.button[data-wrap] {
+  max-inline-size: 100%;
+  padding-block: var(--space-200);
+  line-height: var(--lh-snug);
+  text-align: center;
+  white-space: normal;
+}
 
 /* The registration and contact forms share the same field treatment. */
 :where(.form-field, .contact-form__field) {

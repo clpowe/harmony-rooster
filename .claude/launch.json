@@ -3,6 +3,9 @@
   "configurations": [
     {
       "name": "dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "port": 1355,
       "url": "http://harmony-rooster.localhost:1355"
     }
   ]

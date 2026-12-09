@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { APD_WAIVER_APPLICATION } from "@constants/services";
+
 type Service = {
   title: string;
   text: string;
@@ -8,24 +10,24 @@ type Service = {
 
 const services: Service[] = [
   {
-    title: "Personal Support",
+    title: "Personal Supports",
     text: "Help with daily living, companionship, and light household tasks.",
-    href: "#contact",
+    href: "/services/personal-supports",
   },
   {
     title: "Respite",
     text: "Short-term relief care to give primary caregivers a break.",
-    href: "#contact",
+    href: "/services/respite-care",
   },
   {
     title: "Nursing",
     text: "Skilled medical care and health management at home.",
-    href: "#contact",
+    href: "/services/nursing-care",
   },
   {
     title: "Foster Home",
     text: "24/7 family-style living with personalized support.",
-    href: "#contact",
+    href: "/services/foster-home",
     featured: true,
   },
 ];
@@ -40,8 +42,17 @@ const services: Service[] = [
         assistance for clients with developmental disabilities in the Suncoast of Florida, designed
         to promote independence, dignity, safety, and meaningful participation in daily life.
       </template>
-      <AppButton href="https://applynow.apd.myflorida.com/" variant="secondary" size="small">
-        Apply for services
+      <p id="services-waiver-hint">
+        New to the waiver? Start with Florida’s Agency for Persons with Disabilities (APD).
+      </p>
+      <AppButton
+        :href="APD_WAIVER_APPLICATION.href"
+        variant="secondary"
+        size="small"
+        aria-describedby="services-waiver-hint"
+        data-wrap
+      >
+        {{ APD_WAIVER_APPLICATION.label }}
         <template #icon-end><AppIcon name="lucide:arrow-right" /></template>
       </AppButton>
     </SectionHeader>
@@ -55,9 +66,9 @@ const services: Service[] = [
       >
         <h3 class="service-title">{{ item.title }}</h3>
         <p class="service-text">{{ item.text }}</p>
-        <a class="service-link" :href="item.href">
+        <NuxtLink class="service-link" :to="item.href">
           Learn More<span class="visually-hidden"> about {{ item.title }}</span>
-        </a>
+        </NuxtLink>
       </li>
     </ul>
   </AppPanel>
