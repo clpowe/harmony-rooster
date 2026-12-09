@@ -2,7 +2,7 @@ import type { ServicePageContent, ServiceSlug } from "../types/services";
 
 // Content review before publishing: verify licensing, nursing capabilities, ages served,
 // respite settings and scheduling, foster home capacity, iBudget participation, service-area
-// boundaries and the real intake process. Placeholder images need replacing.
+// boundaries and the real intake process.
 
 export const APD_WAIVER_APPLICATION = {
   label: "Apply for the APD iBudget Waiver",
@@ -11,12 +11,6 @@ export const APD_WAIVER_APPLICATION = {
 export const CONTACT_PHONE = { label: "813-434-0447", href: "tel:+18134340447" } as const;
 
 const PERSONAL_SUPPORTS_INQUIRY_LABEL = "Ask us about Personal Supports";
-
-const placeholderImage = {
-  src: "/Placeholder.jpg",
-  width: 360,
-  height: 360,
-};
 
 export const SERVICES: ServicePageContent[] = [
   {
@@ -553,8 +547,10 @@ export const SERVICES: ServicePageContent[] = [
     ],
     primaryCta: "Inquire About Foster Home Placement",
     image: {
-      ...placeholderImage,
-      alt: "Placeholder image for foster home services.",
+      src: "/foster-home-embrace.webp",
+      width: 1200,
+      height: 800,
+      alt: "A child rests their hands over an adult’s hands during a hug.",
     },
     sections: [
       {
