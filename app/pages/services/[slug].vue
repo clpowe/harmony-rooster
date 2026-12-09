@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { APD_APPLY_URL, CONTACT_PHONE, getService, servicePath } from "@constants/services";
+import {
+  APD_WAIVER_APPLICATION,
+  CONTACT_PHONE,
+  getService,
+  servicePath,
+} from "@constants/services";
 import type { ServicePageContent } from "@types/services";
 
 definePageMeta({
@@ -51,13 +56,23 @@ useSchemaOrg([
 
     <AppPanel as="header" class="service-hero wrapper split" aria-labelledby="service-heading">
       <div class="service-hero__content flow">
-        <p class="service-hero__eyebrow">{{ service.eyebrow }}</p>
+        <p v-if="service.eyebrow" class="service-hero__eyebrow">{{ service.eyebrow }}</p>
         <Typography id="service-heading" tag="h1" variant="heading-medium" class="color-primary">
           {{ service.heading }}
         </Typography>
         <Typography v-for="text in service.lede" :key="text" tag="p" variant="body-large">
           {{ text }}
         </Typography>
+
+        <div v-if="service.eligibility" :id="service.eligibility.id" class="service-note">
+          <span class="service-note__icon" aria-hidden="true"><AppIcon name="lucide:info" /></span>
+          <div class="service-note__text flow">
+            <p v-for="text in service.eligibility.body" :key="text">{{ text }}</p>
+            <AppTextLink :href="service.eligibility.link.href">
+              {{ service.eligibility.link.label }}
+            </AppTextLink>
+          </div>
+        </div>
 
         <div class="cluster">
           <AppButton href="#contact">
@@ -119,8 +134,6 @@ useSchemaOrg([
           {{ text }}
         </Typography>
 
-        <p v-if="section.note" class="service-note">{{ section.note }}</p>
-
         <div v-if="section.link || section.cta" class="cluster">
           <AppButton v-if="section.cta" :href="section.cta.href">
             {{ section.cta.label }}
@@ -143,8 +156,9 @@ useSchemaOrg([
       <template #title>{{ service.closing.title }}</template>
       <template #description>
         {{ service.closing.text }}
-        New to the iBudget Waiver?
-        <a :href="APD_APPLY_URL">Start an APD application</a>.
+        New to waiver funding?
+        <a :href="APD_WAIVER_APPLICATION.href">{{ APD_WAIVER_APPLICATION.label }}</a
+        >.
       </template>
     </ApplyBand>
 
@@ -236,7 +250,6 @@ useSchemaOrg([
   .service-hero__image {
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--radius-nested);
   }
@@ -269,13 +282,40 @@ useSchemaOrg([
     font-weight: var(--fw-medium);
   }
 
+  /* Flat callout: a leading icon disc (the AppDetailRow treatment) instead of a nested tinted box. */
   .service-note {
+    display: grid;
+    grid-template-columns: var(--control-size-icon) minmax(0, 1fr);
+    column-gap: var(--space-400);
     max-inline-size: var(--measure-readable);
-    padding: var(--space-450) var(--space-500);
     color: var(--clr-text);
-    background-color: var(--clr-primary-100);
-    border-inline-start: 4px solid var(--clr-primary-500);
-    border-radius: var(--radius-inner);
+  }
+
+  .service-note__icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--control-size-icon);
+    block-size: var(--control-size-icon);
+    border-radius: var(--radius-pill);
+    color: var(--clr-primary-500);
+    background: var(--clr-primary-100);
+  }
+
+  .service-note__text {
+    --flow-space: var(--space-200);
+    align-self: center;
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+  }
+
+  @media (width < 30em) {
+    .service-note {
+      display: block;
+    }
+
+    .service-note__icon {
+      display: none;
+    }
   }
 }
 

@@ -3,7 +3,7 @@ import { useCourses } from "@/composables/useCourses";
 import { useCourseFilters } from "@/composables/useCourseFilters";
 
 useSeoMeta({
-  title: "Caregiver Training Courses | Harmony Roosters",
+  title: "Caregiver Training Courses",
   description:
     "Browse upcoming Medication Administration Provider Training and caregiver courses on Florida's Suncoast. Choose a course and date to register.",
 });

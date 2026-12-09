@@ -11,9 +11,10 @@
         <slot name="title">Ready to get <span>the care process</span> started?</slot>
       </h2>
       <p>
-        <slot name="description"
-          >Let's talk about the care and support your loved one needs. We respond quickly.</slot
-        >
+        <slot name="description">
+          Have an approved iBudget Waiver? Tell us what care your loved one needs and ask about
+          availability.
+        </slot>
       </p>
       <div class="cluster">
         <AppButton href="tel:+18134340447" variant="accent"

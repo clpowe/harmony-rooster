@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { APD_WAIVER_APPLICATION } from "@constants/services";
+
 type Service = {
   title: string;
   text: string;
@@ -8,7 +10,7 @@ type Service = {
 
 const services: Service[] = [
   {
-    title: "Personal Support",
+    title: "Personal Supports",
     text: "Help with daily living, companionship, and light household tasks.",
     href: "/services/personal-supports",
   },
@@ -40,8 +42,17 @@ const services: Service[] = [
         assistance for clients with developmental disabilities in the Suncoast of Florida, designed
         to promote independence, dignity, safety, and meaningful participation in daily life.
       </template>
-      <AppButton href="https://applynow.apd.myflorida.com/" variant="secondary" size="small">
-        Apply for services
+      <p id="services-waiver-hint">
+        New to the waiver? Start with Florida’s Agency for Persons with Disabilities (APD).
+      </p>
+      <AppButton
+        :href="APD_WAIVER_APPLICATION.href"
+        variant="secondary"
+        size="small"
+        aria-describedby="services-waiver-hint"
+        data-wrap
+      >
+        {{ APD_WAIVER_APPLICATION.label }}
         <template #icon-end><AppIcon name="lucide:arrow-right" /></template>
       </AppButton>
     </SectionHeader>

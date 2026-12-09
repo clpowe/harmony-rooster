@@ -13,10 +13,8 @@ definePageMeta({
 useHead({
   title: "Registration receipt | Harmony Roosters",
   titleTemplate: null,
-  meta: [
-    { name: "robots", content: "noindex, nofollow" },
-    { name: "referrer", content: "no-referrer" },
-  ],
+  // robots noindex comes from routeRules in nuxt.config.ts.
+  meta: [{ name: "referrer", content: "no-referrer" }],
 });
 
 const route = useRoute();

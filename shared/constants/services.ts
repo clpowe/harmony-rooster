@@ -4,8 +4,13 @@ import type { ServicePageContent, ServiceSlug } from "../types/services";
 // respite settings and scheduling, foster home capacity, iBudget participation, service-area
 // boundaries and the real intake process. Placeholder images need replacing.
 
-export const APD_APPLY_URL = "https://applynow.apd.myflorida.com/";
+export const APD_WAIVER_APPLICATION = {
+  label: "Apply for the APD iBudget Waiver",
+  href: "https://applynow.apd.myflorida.com/",
+} as const;
 export const CONTACT_PHONE = { label: "813-434-0447", href: "tel:+18134340447" } as const;
+
+const PERSONAL_SUPPORTS_INQUIRY_LABEL = "Ask us about Personal Supports";
 
 const placeholderImage = {
   src: "/Placeholder.jpg",
@@ -21,16 +26,17 @@ export const SERVICES: ServicePageContent[] = [
     seoTitle: "Personal Supports on Florida’s Suncoast",
     metaDescription:
       "Personal supports for individuals with developmental disabilities on Florida’s Suncoast. Explore daily living assistance and request services.",
-    eyebrow: "Personal supports",
     heading: "Personal Support Services on Florida’s Suncoast",
     lede: [
       "Personal supports help individuals with developmental disabilities manage everyday activities, build independence, and take part in community life.",
-      "Our team works around each person’s routines, preferences, and goals so support feels respectful and familiar, never one-size-fits-all.",
+      "If your loved one has an approved iBudget Waiver, tell us what support they need and ask about availability.",
     ],
-    primaryCta: "Apply for Personal Support Services",
+    primaryCta: PERSONAL_SUPPORTS_INQUIRY_LABEL,
     image: {
-      ...placeholderImage,
-      alt: "Placeholder image for personal support services.",
+      src: "/personal-supports-cooking-at-home.webp",
+      width: 1024,
+      height: 1024,
+      alt: "A man slices a bell pepper in his kitchen while his support professional rinses greens beside him.",
     },
     sections: [
       {
@@ -39,7 +45,7 @@ export const SERVICES: ServicePageContent[] = [
         intro: "Nonmedical help with daily living, built around individual goals.",
         body: [
           "Personal supports are nonmedical services that help a person complete activities of daily living (ADLs) such as bathing, dressing, eating, and getting through the day’s routines. They are different from nursing services, which involve clinical care from licensed nurses.",
-          "Support is guided by each person’s individual goals. The aim is to help someone keep the skills they have, build new ones, and live as independently as their needs allow.",
+          "We work around each person’s routines, preferences, and goals so support feels familiar. The aim is to help someone keep the skills they have, build new ones, and live as independently as their needs allow.",
         ],
       },
       {
@@ -128,10 +134,10 @@ export const SERVICES: ServicePageContent[] = [
           },
         ],
         body: [
-          "New to the APD iBudget Waiver? Start an application with the Agency for Persons with Disabilities, and we can answer questions along the way.",
+          "Already have an approved iBudget Waiver? Message us about care and availability. If you need to apply for the waiver, start with Florida’s Agency for Persons with Disabilities (APD).",
         ],
-        link: { label: "Start an APD application", href: APD_APPLY_URL },
-        cta: { label: "Apply for Services", href: "#contact" },
+        link: APD_WAIVER_APPLICATION,
+        cta: { label: PERSONAL_SUPPORTS_INQUIRY_LABEL, href: "#contact" },
       },
     ],
     faqTitle: "Personal Support Services FAQs",
@@ -168,7 +174,7 @@ export const SERVICES: ServicePageContent[] = [
           "Under Florida’s iBudget program, certain respite-type needs for adults 21 and older may be addressed through Personal Supports, subject to eligibility and authorization.",
       },
       {
-        question: "How can I apply for personal support services on Florida’s Suncoast?",
+        question: "How can I request Personal Supports on Florida’s Suncoast?",
         answer:
           "Contact Harmony Roosters to discuss your needs and learn about the next steps for requesting services. Eligibility, funding, and provider availability should be confirmed as part of the process.",
       },
@@ -176,7 +182,7 @@ export const SERVICES: ServicePageContent[] = [
     closing: {
       title: "Get Personal Support Services on Florida’s Suncoast",
       text: "Personalized help with daily living that supports independence and keeps routines on track. Tell us what your loved one needs, and we’ll talk through the next steps.",
-      cta: "Apply for Personal Support Services",
+      cta: PERSONAL_SUPPORTS_INQUIRY_LABEL,
     },
     related: ["respite-care", "nursing-care", "foster-home"],
   },
@@ -187,16 +193,24 @@ export const SERVICES: ServicePageContent[] = [
     seoTitle: "Respite Care on Florida’s Suncoast",
     metaDescription:
       "Explore respite care for individuals with developmental disabilities on Florida’s Suncoast. Learn about caregiver relief and available support.",
-    eyebrow: "Respite care",
     heading: "Respite Care Services on Florida’s Suncoast",
     lede: [
-      "Respite care provides temporary supervision and support when a primary caregiver needs a break or is briefly unavailable.",
-      "Caregivers need time to rest and handle their own responsibilities. Respite gives them that time while their loved one continues to receive dependable, familiar support.",
+      "Respite care provides temporary supervision and support when a caregiver needs a break.",
     ],
+    eligibility: {
+      id: "who-qualifies",
+      body: [
+        "Under Florida’s iBudget waiver, Respite Care is generally for eligible people under 21 who live in their family home.",
+        "For people 21 and older, Personal Supports may provide caregiver relief when authorized.",
+      ],
+      link: { label: "Learn about Personal Supports", href: servicePath("personal-supports") },
+    },
     primaryCta: "Request Respite Care",
     image: {
-      ...placeholderImage,
-      alt: "Placeholder image for respite care services.",
+      src: "/respite-care-train-track-at-home.webp",
+      width: 1024,
+      height: 1024,
+      alt: "A boy builds a wooden train track with his respite caregiver while his mother heads out the front door.",
     },
     sections: [
       {
@@ -206,7 +220,6 @@ export const SERVICES: ServicePageContent[] = [
         body: [
           "Respite care is short-term supportive care for an individual with a developmental disability. It covers the time when the person’s usual caregiver needs a break or cannot be there.",
           "It helps families maintain continuity of care during planned absences and certain brief emergencies, so the individual’s routines and safety are not interrupted.",
-          "Under Florida’s iBudget waiver, Respite Care is a specific service with its own eligibility rules. Respite-type assistance for some individuals is provided through other services, such as Personal Supports.",
         ],
       },
       {
@@ -264,16 +277,6 @@ export const SERVICES: ServicePageContent[] = [
         ],
       },
       {
-        id: "who-qualifies",
-        title: "Who Qualifies for Respite Care in Florida?",
-        intro: "Age, living arrangement, care needs, and authorization all matter.",
-        body: [
-          "Eligibility depends on the individual’s age, living arrangement, care needs, and the services authorized in their support plan.",
-        ],
-        note: "Under the Florida iBudget waiver, standalone Respite Care is generally for eligible individuals under age 21 who live in their family home. Respite-type support for eligible adults may be addressed through Personal Supports.",
-        link: { label: "Learn about Personal Supports", href: "/services/personal-supports" },
-      },
-      {
         id: "arranging-respite",
         title: "How to Arrange Respite Care",
         intro: "What to expect and what to have ready.",
@@ -288,7 +291,7 @@ export const SERVICES: ServicePageContent[] = [
           },
           {
             title: "Confirm authorization",
-            text: "Eligibility and service authorization are reviewed with your support coordinator.",
+            text: "Review your loved one’s care needs, eligibility, and authorized services with your support coordinator.",
           },
           {
             title: "Schedule care",
@@ -351,31 +354,24 @@ export const SERVICES: ServicePageContent[] = [
     seoTitle: "Nursing Care on Florida’s Suncoast",
     metaDescription:
       "Learn about nursing services for individuals with developmental disabilities on Florida’s Suncoast. Explore care options and request support.",
-    eyebrow: "Nursing services",
-    heading: "Nursing Care for Individuals With Developmental Disabilities on Florida’s Suncoast",
+    heading: "Nursing Care on Florida’s Suncoast",
     lede: [
-      "Nursing services help individuals with developmental disabilities who also have medical or ongoing health management needs.",
-      "Care is provided by qualified nurses, focused on each person’s health needs, and coordinated with their existing care plan, physicians, and family.",
+      "Harmony Roosters offers overnight skilled nursing for people with developmental disabilities. We support complex medical needs such as tracheostomy care, supplemental oxygen, and CPAP therapy.",
+      "Our licensed nurses follow physician orders and coordinate care with your loved one’s family and healthcare providers.",
     ],
     primaryCta: "Inquire About Nursing Services",
     image: {
-      ...placeholderImage,
-      alt: "Placeholder image for nursing services.",
+      src: "/nursing-services-blood-pressure-check-at-home.webp",
+      width: 1200,
+      height: 1200,
+      alt: "A woman in a power wheelchair and her nurse watch a blood pressure monitor together at her dining table.",
     },
     sections: [
       {
-        id: "what-are-nursing-services",
-        title: "What Are Developmental Disability Nursing Services?",
-        intro: "Clinical care that goes beyond nonmedical support.",
-        body: [
-          "Personal supports cover nonmedical help with daily living. Nursing services are clinical: they are provided by licensed nursing professionals and follow physician orders and the individual’s care requirements.",
-          "Many people need both. Nursing addresses health and medical needs, while other services support daily routines and independence.",
-        ],
-      },
-      {
         id: "nursing-and-health-support",
-        title: "Nursing Services and Health Support",
-        intro: "Services provided when ordered, authorized, and within our nurses’ scope.",
+        title: "Nursing Care We Provide",
+        intro:
+          "Care depends on physician orders, service authorization, and what our nurses can provide.",
         items: [
           {
             title: "Health monitoring",
@@ -405,8 +401,9 @@ export const SERVICES: ServicePageContent[] = [
       },
       {
         id: "nursing-types",
-        title: "Skilled Nursing vs. Private Duty Nursing vs. Residential Nursing",
-        intro: "Florida’s iBudget waiver uses three nursing service categories.",
+        title: "Nursing Categories Under Florida’s iBudget Waiver",
+        intro:
+          "Ask your support coordinator which category is authorized in your loved one’s support plan.",
         items: [
           {
             title: "Skilled Nursing",
@@ -423,7 +420,14 @@ export const SERVICES: ServicePageContent[] = [
         ],
         // TODO(content review): confirm which nursing categories Harmony Roosters offers.
         body: [
-          "Contact us to confirm which type of nursing care fits the individual’s needs and which we can provide.",
+          "Tell us what nursing care your loved one is authorized to receive so we can confirm whether we can provide it.",
+        ],
+      },
+      {
+        id: "what-are-nursing-services",
+        title: "How Nursing and Personal Supports Work Together",
+        body: [
+          "Nursing addresses medical needs. Many people who receive nursing care also use Personal Supports for nonmedical help with daily routines and independent living.",
         ],
       },
       {

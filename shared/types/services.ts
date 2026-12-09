@@ -20,8 +20,6 @@ export type ServiceSection = {
   items?: ServiceCard[];
   /** Ordered process steps. */
   steps?: ServiceCard[];
-  /** Highlighted eligibility or program note. */
-  note?: string;
   link?: ServiceLink;
   cta?: ServiceLink;
 };
@@ -38,9 +36,14 @@ export type ServicePageContent = {
   summary: string;
   seoTitle: string;
   metaDescription: string;
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   lede: string[];
+  eligibility?: {
+    id: string;
+    body: string[];
+    link: ServiceLink;
+  };
   primaryCta: string;
   image: {
     src: string;
