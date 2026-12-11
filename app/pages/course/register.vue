@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CONTACT_PHONE } from "@constants/business";
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import * as z from "zod";
@@ -361,7 +362,8 @@ async function onSubmit(event: Event) {
                 Secure payment by Stripe. You'll get a receipt by email.
               </p>
               <p class="registration-card__hint">
-                Questions? Call <a href="tel:+18134340447">813-434-0447</a>.
+                Questions? Call <a :href="CONTACT_PHONE.href">{{ CONTACT_PHONE.label }}</a
+                >.
               </p>
             </div>
           </template>

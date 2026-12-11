@@ -8,7 +8,6 @@ export const APD_WAIVER_APPLICATION = {
   label: "Apply for the APD iBudget Waiver",
   href: "https://applynow.apd.myflorida.com/",
 } as const;
-export const CONTACT_PHONE = { label: "813-434-0447", href: "tel:+18134340447" } as const;
 
 const PERSONAL_SUPPORTS_INQUIRY_LABEL = "Ask us about Personal Supports";
 
@@ -17,9 +16,9 @@ export const SERVICES: ServicePageContent[] = [
     slug: "personal-supports",
     name: "Personal Supports",
     summary: "Help with daily living, personal care, and community participation.",
-    seoTitle: "Personal Supports on Florida’s Suncoast",
+    seoTitle: "Personal Supports in Hillsborough County, FL",
     metaDescription:
-      "Personal supports for individuals with developmental disabilities on Florida’s Suncoast. Explore daily living assistance and request services.",
+      "Personal supports for individuals with developmental disabilities in Hillsborough County, FL. Explore daily living assistance and request services.",
     heading: "Personal Support Services on Florida’s Suncoast",
     lede: [
       "Personal supports help individuals with developmental disabilities manage everyday activities, build independence, and take part in community life.",
@@ -184,9 +183,9 @@ export const SERVICES: ServicePageContent[] = [
     slug: "respite-care",
     name: "Respite Care",
     summary: "Temporary supervision and support when a primary caregiver needs a break.",
-    seoTitle: "Respite Care on Florida’s Suncoast",
+    seoTitle: "Respite Care in Hillsborough County, FL",
     metaDescription:
-      "Explore respite care for individuals with developmental disabilities on Florida’s Suncoast. Learn about caregiver relief and available support.",
+      "Explore respite care for individuals with developmental disabilities in Hillsborough County, FL. Learn about caregiver relief and available support.",
     heading: "Respite Care Services on Florida’s Suncoast",
     lede: [
       "Respite care provides temporary supervision and support when a caregiver needs a break.",
@@ -345,9 +344,9 @@ export const SERVICES: ServicePageContent[] = [
     slug: "nursing-care",
     name: "Nursing Services",
     summary: "Clinical care and health management from licensed nurses.",
-    seoTitle: "Nursing Care on Florida’s Suncoast",
+    seoTitle: "Nursing Care in Hillsborough County, FL",
     metaDescription:
-      "Learn about nursing services for individuals with developmental disabilities on Florida’s Suncoast. Explore care options and request support.",
+      "Learn about nursing services for individuals with developmental disabilities in Hillsborough County, FL. Explore care options and request support.",
     heading: "Nursing Care on Florida’s Suncoast",
     lede: [
       "Harmony Roosters offers overnight skilled nursing for people with developmental disabilities. We support complex medical needs such as tracheostomy care, supplemental oxygen, and CPAP therapy.",

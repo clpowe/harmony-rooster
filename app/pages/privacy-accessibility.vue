@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BUSINESS_EMAIL, CONTACT_PHONE } from "@constants/business";
 useSeoMeta({
   title: "Privacy & Accessibility",
   description:
@@ -104,10 +105,14 @@ useSeoMeta({
       <Typography id="contact-heading" tag="h2" variant="heading-medium" class="color-primary">
         Contact us
       </Typography>
-      <p>Harmony Roosters, LLC · Florida Suncoast</p>
+      <p>Harmony Roosters, LLC · Hillsborough County, FL</p>
       <ul class="u-list-reset flow" role="list">
-        <li><a href="tel:+18134340447">813-434-0447</a></li>
-        <li><a href="mailto:harmonyroosters@gmail.com">harmonyroosters@gmail.com</a></li>
+        <li>
+          <a :href="CONTACT_PHONE.href">{{ CONTACT_PHONE.label }}</a>
+        </li>
+        <li>
+          <a :href="`mailto:${BUSINESS_EMAIL}`">{{ BUSINESS_EMAIL }}</a>
+        </li>
       </ul>
     </section>
   </main>

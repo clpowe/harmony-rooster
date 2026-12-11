@@ -1,12 +1,32 @@
 <script setup lang="ts">
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_SITE_URL,
+  CONTACT_PHONE,
+  SERVICE_AREAS,
+} from "@constants/business";
+
 useSchemaOrg([
-  defineLocalBusiness({
-    "@id": "https://www.harmonyroosters.com/#organization",
+  defineOrganization({
+    "@id": `${BUSINESS_SITE_URL}/#organization`,
     name: "Harmony Roosters, LLC",
-    url: "https://www.harmonyroosters.com/",
+    url: `${BUSINESS_SITE_URL}/`,
     description:
-      "Harmony Roosters provides personalized home care, respite, nursing support, and licensed foster home services for individuals with developmental disabilities on Florida's Suncoast.",
-    email: "harmonyroosters@gmail.com",
+      "Harmony Roosters, LLC provides non-emergency home care for people with disabilities and seniors in Hillsborough County, Florida.",
+    telephone: CONTACT_PHONE.number,
+    email: BUSINESS_EMAIL,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Care inquiries",
+      telephone: CONTACT_PHONE.number,
+      email: BUSINESS_EMAIL,
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "16:00",
+      },
+    },
     founder: [
       {
         "@type": "Person",
@@ -17,29 +37,20 @@ useSchemaOrg([
         name: "Cynthia Robinson",
       },
     ],
-    areaServed: [
-      {
-        "@type": "Place",
-        name: "Florida Suncoast",
-      },
-    ],
+    areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name: `${name}, FL` })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Care and support services",
 
-      itemListElement: [
-        "Personal Supports",
-        "Respite Care",
-        "Nursing Support",
-        "Residential Habilitation",
-        "Foster Home Services",
-      ].map((name) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name,
-        },
-      })),
+      itemListElement: ["Companionship", "Residential Habilitation", "Private Duty Nursing"].map(
+        (name) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name,
+          },
+        }),
+      ),
     },
   }),
 ]);

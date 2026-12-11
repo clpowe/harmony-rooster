@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { CONTACT_PHONE } from "@constants/business";
+</script>
+
 <template>
   <AppPanel
     id="contact"
@@ -17,8 +21,9 @@
         </slot>
       </p>
       <div class="cluster">
-        <AppButton href="tel:+18134340447" variant="accent"
-          ><template #icon-start><AppIcon name="lucide:phone" /></template>813-434-0447</AppButton
+        <AppButton :href="CONTACT_PHONE.href" variant="accent"
+          ><template #icon-start><AppIcon name="lucide:phone" /></template
+          >{{ CONTACT_PHONE.label }}</AppButton
         >
       </div>
     </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CONTACT_PHONE } from "@constants/business";
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
 import ReceiptHeader from "@/components/receipt/ReceiptHeader.vue";
@@ -277,7 +278,8 @@ function formatPaymentBrand(value: string) {
 
       <p v-if="showSeatNote" class="success-note u-text-muted measure">
         Your seat is not released while we confirm your payment. Questions? Call
-        <a href="tel:+18134340447">813-434-0447</a>.
+        <a :href="CONTACT_PHONE.href">{{ CONTACT_PHONE.label }}</a
+        >.
       </p>
     </main>
   </div>

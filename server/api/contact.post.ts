@@ -1,3 +1,4 @@
+import { BUSINESS_EMAIL } from "../../shared/constants/business";
 import { Resend } from "resend";
 import {
   CONTACT_MIN_SUBMIT_TIME_MS,
@@ -119,7 +120,7 @@ export async function handleContactSubmission(event: H3Event) {
   const resend = new Resend(config.resendApiKey);
   const response = await resend.emails.send({
     from: config.contactFromEmail,
-    to: [config.contactToEmail, "harmonyrooster@gmail.com"],
+    to: [config.contactToEmail, BUSINESS_EMAIL],
     replyTo: values.email,
     subject: `New contact form submission from ${values.name}`,
     text: buildPlainTextMessage(values),

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CONTACT_PHONE } from "@constants/business";
 import type { Session, Course } from "@types/courses";
 import { getReceiptStatus } from "@utils/receipt-status";
 import ReceiptHeader from "@/components/receipt/ReceiptHeader.vue";
@@ -172,7 +173,8 @@ function preventDemoNavigation(event: MouseEvent) {
         <div class="cluster">
           <AppButton @click="previewNotice = 'Primary action selected.'">Apply now</AppButton
           ><AppButton variant="accent"
-            ><template #icon-start><AppIcon name="lucide:phone" /></template>813-434-0447</AppButton
+            ><template #icon-start><AppIcon name="lucide:phone" /></template
+            >{{ CONTACT_PHONE.label }}</AppButton
           ><AppButton variant="secondary"
             >All courses<template #icon-end
               ><AppIcon name="lucide:arrow-right" /></template></AppButton
@@ -531,11 +533,11 @@ function preventDemoNavigation(event: MouseEvent) {
         <h3 class="ds-heading">Accent button</h3>
         <div class="ds-state-grid">
           <figure>
-            <AppButton variant="accent">813-434-0447</AppButton>
+            <AppButton variant="accent">{{ CONTACT_PHONE.label }}</AppButton>
             <figcaption>Default · hover · press · focus</figcaption>
           </figure>
           <figure>
-            <AppButton variant="accent" disabled>813-434-0447</AppButton>
+            <AppButton variant="accent" disabled>{{ CONTACT_PHONE.label }}</AppButton>
             <figcaption>Disabled</figcaption>
           </figure>
         </div>
