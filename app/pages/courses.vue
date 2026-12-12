@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CONTACT_PHONE } from "@constants/business";
 import { useCourses } from "@/composables/useCourses";
 import { useCourseFilters } from "@/composables/useCourseFilters";
 
@@ -125,9 +126,9 @@ const openSessionCount = computed(() =>
         </p>
       </div>
 
-      <AppButton href="tel:+18134340447" variant="accent" size="small">
+      <AppButton :href="CONTACT_PHONE.href" variant="accent" size="small">
         <template #icon-start><AppIcon name="lucide:phone" /></template>
-        813-434-0447
+        {{ CONTACT_PHONE.label }}
       </AppButton>
     </AppPanel>
   </main>

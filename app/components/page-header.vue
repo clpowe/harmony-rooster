@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CONTACT_PHONE } from "@constants/business";
 import { APD_WAIVER_APPLICATION } from "@constants/services";
 
 const navLinks = [
@@ -66,9 +67,9 @@ onMounted(() => {
             <template #icon-start><AppIcon name="lucide:clipboard-pen-line" /></template>
             {{ APD_WAIVER_APPLICATION.label }}
           </AppButton>
-          <AppButton href="tel:+18134340447" variant="accent">
+          <AppButton :href="CONTACT_PHONE.href" variant="accent">
             <template #icon-start><AppIcon name="lucide:phone" /></template>
-            813-434-0447
+            {{ CONTACT_PHONE.label }}
           </AppButton>
         </div>
       </nav>
@@ -99,9 +100,9 @@ onMounted(() => {
             <template #icon-start><AppIcon name="lucide:clipboard-pen-line" /></template>
             {{ APD_WAIVER_APPLICATION.label }}
           </AppButton>
-          <AppButton class="u-width-full" href="tel:+18134340447" variant="accent">
+          <AppButton class="u-width-full" :href="CONTACT_PHONE.href" variant="accent">
             <template #icon-start><AppIcon name="lucide:phone" /></template>
-            813-434-0447
+            {{ CONTACT_PHONE.label }}
           </AppButton>
         </div>
       </AppNavDialog>

@@ -1,3 +1,4 @@
+import { CONTACT_PHONE } from "@constants/business";
 import rooster from "@/assets/icons/icon-rooster.svg?raw";
 import controlsCss from "@/assets/css/blocks/controls.css?raw";
 import surfacesCss from "@/assets/css/blocks/surfaces.css?raw";
@@ -638,8 +639,8 @@ dialog.addEventListener("click", (event) => {
     <h2 id="example-apply-heading">Ready to get <span>started?</span></h2>
     <p>Let’s talk about the care and support your loved one needs.</p>
     <div class="cluster">
-      <a class="button" data-variant="accent" href="tel:+18134340447">
-        <span class="icon">${icon("phone")}</span>813-434-0447
+      <a class="button" data-variant="accent" href="${CONTACT_PHONE.href}">
+        <span class="icon">${icon("phone")}</span>${CONTACT_PHONE.label}
       </a>
     </div>
   </div>

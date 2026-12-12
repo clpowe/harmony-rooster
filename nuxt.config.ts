@@ -8,15 +8,15 @@ import { resolve } from "node:path";
 import { useNuxt } from "@nuxt/kit";
 import { randomUUID } from "node:crypto";
 import { SERVICES, servicePath } from "./shared/constants/services";
+import { BUSINESS_SITE_URL } from "./shared/constants/business";
 
 const require = createRequire(import.meta.url);
 
 const siteName = "Harmony Roosters";
-const productionSiteUrl = "https://www.harmonyroosters.com";
 
 if (process.env.NODE_ENV === "production") {
   process.env.NUXT_PUBLIC_SITE_NAME = siteName;
-  process.env.NUXT_PUBLIC_SITE_URL = productionSiteUrl;
+  process.env.NUXT_PUBLIC_SITE_URL = BUSINESS_SITE_URL;
 }
 
 // Dev-only routes are stripped from Vercel production builds (VERCEL_ENV=production).
@@ -55,7 +55,7 @@ let posthogBuildOutput: { dir: string; serverDir: string } | undefined;
 export default defineNuxtConfig({
   site: {
     name: siteName,
-    url: productionSiteUrl,
+    url: BUSINESS_SITE_URL,
   },
   app: {
     // Source-map IDs change file contents after bundling; isolate each build so
@@ -91,6 +91,9 @@ export default defineNuxtConfig({
     urls: SERVICES.map((service) => servicePath(service.slug)),
   },
   routeRules: {
+    // Pin crawler URLs even when the runtime site URL is set to a different host.
+    "/robots.txt": { site: { url: BUSINESS_SITE_URL } },
+    "/sitemap.xml": { site: { url: BUSINESS_SITE_URL } },
     "/design-system": {
       prerender: false,
       robots: false,

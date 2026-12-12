@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BUSINESS_EMAIL, CONTACT_PHONE } from "@constants/business";
 const serviceLinks = [
   { label: "Personal Supports", to: "/services/personal-supports" },
   { label: "Respite", to: "/services/respite-care" },
@@ -56,9 +57,15 @@ const legalLinks = [
           <h2>Contact</h2>
           <address class="page-footer-address">
             <ul class="page-footer-list flow" role="list">
-              <li><a href="tel:+18134340447">813-434-0447</a></li>
+              <li>
+                <a :href="CONTACT_PHONE.href">{{ CONTACT_PHONE.label }}</a>
+              </li>
               <li><NuxtLink to="/#contact">Ask us about care</NuxtLink></li>
-              <li>Florida Suncoast</li>
+              <li>
+                <a :href="`mailto:${BUSINESS_EMAIL}`">{{ BUSINESS_EMAIL }}</a>
+              </li>
+              <li>Contact hours: Monday–Friday, 8 AM–4 PM Eastern. Closed Saturday and Sunday.</li>
+              <li>Hillsborough County, FL</li>
             </ul>
           </address>
         </div>

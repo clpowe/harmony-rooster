@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import {
-  APD_WAIVER_APPLICATION,
-  CONTACT_PHONE,
-  getService,
-  servicePath,
-} from "@constants/services";
+import { CONTACT_PHONE } from "@constants/business";
+import { APD_WAIVER_APPLICATION, getService, servicePath } from "@constants/services";
 import type { ServicePageContent } from "@types/services";
 
 definePageMeta({
