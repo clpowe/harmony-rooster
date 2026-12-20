@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { CONTACT_PHONE } from "@constants/business";
-import { APD_WAIVER_APPLICATION } from "@constants/services";
+import { APD_WAIVER_APPLICATION, SERVICES, servicePath } from "@constants/services";
+
+const SERVICES_HUB = "/#our-services";
+
+// Rendered in the server HTML on every page so crawlers find each service URL.
+const serviceLinks = SERVICES.map((service) => ({
+  label: service.name,
+  summary: service.summary,
+  to: servicePath(service.slug),
+}));
 
 const navLinks = [
-  { label: "Our Services", to: "/#our-services" },
   { label: "About Us", to: "/#about-us" },
   { label: "Courses", to: "/courses" },
   { label: "FAQ", to: "/#faq" },
@@ -14,12 +22,48 @@ const isOpen = ref(false);
 
 // Hash links all resolve to "/", so RouterLink's exact-active check would mark every one current.
 const isCurrent = (to: string) => route.fullPath === to;
+const isServicesSection = computed(
+  () => route.fullPath === SERVICES_HUB || route.path.startsWith("/services/"),
+);
 
 const closeNav = () => {
   isOpen.value = false;
 };
 
-watch(() => route.fullPath, closeNav);
+// Desktop services popover: opens on hover (CSS) or via the toggle button (click/keyboard).
+const servicesMenu = ref<HTMLElement | null>(null);
+const servicesToggle = ref<HTMLButtonElement | null>(null);
+const isServicesOpen = ref(false);
+
+const closeServices = (restoreFocus = false) => {
+  if (!isServicesOpen.value) return;
+  isServicesOpen.value = false;
+  if (restoreFocus) servicesToggle.value?.focus();
+};
+
+const onServicesFocusOut = (event: FocusEvent) => {
+  const next = event.relatedTarget as Node | null;
+  if (!next || !servicesMenu.value?.contains(next)) closeServices();
+};
+
+const onDocumentPointerDown = (event: PointerEvent) => {
+  if (!servicesMenu.value?.contains(event.target as Node)) closeServices();
+};
+
+watch(isServicesOpen, (open) => {
+  if (open) document.addEventListener("pointerdown", onDocumentPointerDown);
+  else document.removeEventListener("pointerdown", onDocumentPointerDown);
+});
+
+onBeforeUnmount(() => document.removeEventListener("pointerdown", onDocumentPointerDown));
+
+watch(
+  () => route.fullPath,
+  () => {
+    closeNav();
+    closeServices();
+  },
+);
 
 // Dialog is mobile-only; dismiss it if the viewport grows into the inline nav.
 onMounted(() => {
@@ -51,6 +95,48 @@ onMounted(() => {
 
       <nav class="primary-nav" aria-label="Primary">
         <ul role="list">
+          <li
+            ref="servicesMenu"
+            class="nav-menu"
+            :data-open="isServicesOpen || undefined"
+            @focusout="onServicesFocusOut"
+            @keydown.esc="closeServices(true)"
+          >
+            <div class="nav-menu-trigger">
+              <NuxtLink
+                :to="SERVICES_HUB"
+                class="nav-link"
+                :aria-current="isServicesSection ? 'page' : undefined"
+              >
+                Our Services
+              </NuxtLink>
+              <button
+                ref="servicesToggle"
+                class="nav-menu-toggle"
+                type="button"
+                aria-controls="services-menu"
+                :aria-expanded="isServicesOpen ? 'true' : 'false'"
+                @click="isServicesOpen = !isServicesOpen"
+              >
+                <AppIcon name="lucide:chevron-down" />
+                <span class="visually-hidden">Show service pages</span>
+              </button>
+            </div>
+            <div id="services-menu" class="nav-menu-panel">
+              <ul role="list" class="nav-menu-list">
+                <li v-for="service in serviceLinks" :key="service.to">
+                  <NuxtLink
+                    :to="service.to"
+                    class="nav-menu-link"
+                    :aria-current="route.path === service.to ? 'page' : undefined"
+                  >
+                    <span class="nav-menu-name">{{ service.label }}</span>
+                    <span class="nav-menu-summary">{{ service.summary }}</span>
+                  </NuxtLink>
+                </li>
+              </ul>
+            </div>
+          </li>
           <li v-for="link in navLinks" :key="link.to">
             <NuxtLink
               :to="link.to"
@@ -77,6 +163,28 @@ onMounted(() => {
       <AppNavDialog v-model="isOpen" label="Menu">
         <nav aria-label="Mobile">
           <ul role="list" class="u-list-reset">
+            <li>
+              <NuxtLink
+                :to="SERVICES_HUB"
+                class="nav-link"
+                :aria-current="route.fullPath === SERVICES_HUB ? 'page' : undefined"
+                @click="closeNav"
+              >
+                Our Services
+              </NuxtLink>
+              <ul role="list" class="u-list-reset nav-sublist">
+                <li v-for="service in serviceLinks" :key="service.to">
+                  <NuxtLink
+                    :to="service.to"
+                    class="nav-link"
+                    :aria-current="route.path === service.to ? 'page' : undefined"
+                    @click="closeNav"
+                  >
+                    {{ service.label }}
+                  </NuxtLink>
+                </li>
+              </ul>
+            </li>
             <li v-for="link in navLinks" :key="link.to">
               <NuxtLink
                 :to="link.to"
@@ -172,7 +280,7 @@ onMounted(() => {
   .primary-nav {
     display: none;
 
-    & ul {
+    & > ul {
       display: flex;
       margin: 0;
       padding: 0;
@@ -203,6 +311,135 @@ onMounted(() => {
     }
   }
 
+  /* Mobile: services always listed under their parent link. */
+  .nav-sublist {
+    margin-block-end: var(--space-200);
+    padding-inline-start: var(--space-400);
+    border-inline-start: var(--border-width) solid var(--clr-border);
+  }
+
+  /* Block · nav-menu (desktop services popover) */
+  .nav-menu {
+    position: relative;
+  }
+
+  .nav-menu-trigger {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    block-size: var(--touch-target);
+    padding: 0;
+    color: var(--clr-text);
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    & :deep(svg) {
+      transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    &:hover {
+      color: var(--clr-primary-500);
+    }
+  }
+
+  .nav-menu-panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    z-index: 20;
+    inline-size: 22rem;
+    /* Transparent gap keeps hover alive while the pointer moves into the panel. */
+    padding-block-start: var(--space-200);
+    translate: -50% var(--space-200);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      translate var(--duration-fast) var(--ease-standard),
+      visibility 0s linear var(--duration-fast);
+  }
+
+  .nav-menu-list {
+    display: grid;
+    gap: var(--space-100);
+    margin: 0;
+    padding: var(--space-200);
+    list-style: none;
+    background-color: var(--clr-surface);
+    border: var(--border-width) solid var(--clr-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-200);
+  }
+
+  .nav-menu-link {
+    display: grid;
+    gap: var(--space-100);
+    padding: var(--space-300);
+    color: var(--clr-text);
+    text-decoration: none;
+    border-radius: var(--radius-inner);
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      background-color: var(--clr-surface-muted);
+    }
+
+    &:hover .nav-menu-name,
+    &[aria-current="page"] .nav-menu-name {
+      color: var(--clr-primary-500);
+    }
+  }
+
+  .nav-menu-name {
+    font-size: var(--text-caption);
+    font-weight: var(--fw-bold);
+  }
+
+  .nav-menu-summary {
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    color: var(--clr-text-muted);
+  }
+
+  .nav-menu[data-open] .nav-menu-panel {
+    translate: -50% 0;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav-menu[data-open] .nav-menu-toggle :deep(svg) {
+    transform: rotate(180deg);
+  }
+
+  @media (hover: hover) {
+    .nav-menu:hover .nav-menu-panel {
+      translate: -50% 0;
+      opacity: 1;
+      visibility: visible;
+      /* Short delay before showing avoids flashing it on pass-through. */
+      transition-delay: 80ms, 80ms, 0s;
+    }
+
+    .nav-menu:hover .nav-menu-toggle :deep(svg) {
+      transform: rotate(180deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-menu-panel {
+      translate: -50% 0;
+    }
+  }
+
   @media (width >= 70em) {
     .nav-toggle {
       display: none;
@@ -213,7 +450,7 @@ onMounted(() => {
       align-items: center;
       gap: var(--space-600);
 
-      & ul {
+      & > ul {
         flex-direction: row;
         gap: var(--space-500);
       }
